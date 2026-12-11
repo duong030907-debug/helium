@@ -49,7 +49,7 @@
  #include "chrome/browser/ui/tabs/features.h"
  #include "chrome/browser/ui/tabs/vertical_tab_strip_state.h"
  #include "chrome/browser/ui/tabs/vertical_tab_strip_state_controller.h"
-@@ -25,14 +26,17 @@ void RegisterProfilePrefs(user_prefs::Pr
+@@ -25,14 +26,18 @@ void RegisterProfilePrefs(user_prefs::Pr
    registry->RegisterBooleanPref(prefs::kOrganizerPanelPinnedToTabstrip, true);
    registry->RegisterBooleanPref(prefs::kEverythingMenuPinnedToTabstrip, true);
    registry->RegisterBooleanPref(prefs::kTabScrollButtonsPinnedToTabstrip, true);
@@ -227,7 +227,7 @@
      bool new_enabled) {
 --- a/chrome/common/pref_names.h
 +++ b/chrome/common/pref_names.h
-@@ -510,6 +510,13 @@ inline constexpr char kShiftRightClickCo
+@@ -510,6 +510,15 @@ inline constexpr char kShiftRightClickCo
  // frame.
  inline constexpr char kHeliumRoundedFrame[] = "helium.browser.rounded_frame";
  
