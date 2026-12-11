@@ -67,6 +67,7 @@
 +  registry->RegisterIntegerPref(prefs::kHeliumLayout,
 +                                std::to_underlying(HeliumLayoutType::kVertical));
 +  registry->RegisterBooleanPref(prefs::kHeliumVerticalRightAligned, false);
++  registry->RegisterDictionaryPref(prefs::kHeliumTabTree);
  }
  
  void MigrateHoverCardMemoryPref(PrefService* local_prefs) {
@@ -236,6 +237,9 @@
 +// A boolean pref set to true if vertical tabs should be on the right side.
 +inline constexpr char kHeliumVerticalRightAligned[] =
 +    "helium.browser.vertical_right_aligned";
++
++// Dictionary storing the hierarchy layered over Chromium tab groups.
++inline constexpr char kHeliumTabTree[] = "helium.browser.tab_tree";
 +
  // A boolean pref set to true if a Home button to open the Home pages should be
  // visible on the toolbar.
