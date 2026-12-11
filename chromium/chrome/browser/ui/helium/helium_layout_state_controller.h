@@ -6,6 +6,7 @@
 #define CHROME_BROWSER_UI_HELIUM_HELIUM_LAYOUT_STATE_CONTROLLER_H_
 
 #include "base/callback_list.h"
+#include "chrome/browser/ui/helium/helium_tab_tree_model.h"
 #include "base/memory/raw_ptr.h"
 #include "components/prefs/pref_change_registrar.h"
 #include "ui/base/unowned_user_data/scoped_unowned_user_data.h"
@@ -44,6 +45,8 @@ class HeliumLayoutStateController {
   void SetBrowserLayout(HeliumLayoutType layout);
   HeliumLayoutType GetBrowserLayout() const;
 
+  HeliumTabTreeModel& GetTabTreeModel();
+
   using StateChangedCallback =
       base::RepeatingCallback<void(HeliumLayoutStateController*)>;
   base::CallbackListSubscription RegisterOnStateChanged(
@@ -53,6 +56,7 @@ class HeliumLayoutStateController {
   void NotifyStateChanged();
 
   const raw_ptr<PrefService> pref_service_;
+  HeliumTabTreeModel tab_tree_model_;
   PrefChangeRegistrar pref_change_registrar_;
   base::RepeatingCallbackList<void(HeliumLayoutStateController*)>
       on_state_changed_callback_list_;
