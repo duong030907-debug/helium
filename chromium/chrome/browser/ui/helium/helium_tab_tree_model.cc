@@ -18,12 +18,19 @@ HeliumTabTreeModel::~HeliumTabTreeModel() = default;
 bool HeliumTabTreeModel::SetParent(
     const std::string& group_id,
     const std::optional<std::string>& parent_id) {
-  if (group_id.empty() || (parent_id && parent_id->empty()) ||
-      (parent_id && WouldCreateCycle(group_id, *parent_id))) {
+  if (group_id.empty() || (parent_id && parent_id->empty())) {
     return false;
   }
 
-  base::Value::Dict groups = pref_service_->GetDict(prefs::kHeliumTabTree).Clone();
+  const base::Value::Dict& stored_groups =
+      pref_service_->GetDict(prefs::kHeliumTabTree);
+  if (parent_id &&
+      (!stored_groups.FindDict(*parent_id) ||
+       WouldCreateCycle(group_id, *parent_id))) {
+    return false;
+  }
+
+  base::Value::Dict groups = stored_groups.Clone();
   base::Value::Dict* group = groups.FindDict(group_id);
   if (!group) {
     base::Value::Dict new_group;
@@ -65,7 +72,8 @@ std::vector<std::string> HeliumTabTreeModel::GetChildren(
 
 void HeliumTabTreeModel::SetCollapsed(const std::string& group_id,
                                       bool collapsed) {
-  base::Value::Dict groups = pref_service_->GetDict(prefs::kHeliumTabTree).Clone();
+  base::Value::Dict groups =
+      pref_service_->GetDict(prefs::kHeliumTabTree).Clone();
   base::Value::Dict* group = groups.FindDict(group_id);
   if (!group) {
     base::Value::Dict new_group;
@@ -88,8 +96,8 @@ void HeliumTabTreeModel::RemoveGroup(const std::string& group_id) {
   std::optional<std::string> parent_id = GetParent(group_id);
   base::Value::Dict groups = pref_service_->GetDict(prefs::kHeliumTabTree).Clone();
 
-  for (auto item : groups) {
-    base::Value::Dict* child = item.second.GetIfDict();
+  for (auto it = groups.begin(); it != groups.end(); ++it) {
+    base::Value::Dict* child = it->second.GetIfDict();
     const std::string* parent = child ? child->FindString("parent") : nullptr;
     if (parent && *parent == group_id) {
       child->Set("parent", parent_id.value_or(""));
