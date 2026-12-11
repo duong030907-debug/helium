@@ -17,6 +17,7 @@ HeliumLayoutStateController::HeliumLayoutStateController(
     BrowserWindowInterface* browser_window,
     PrefService* pref_service)
     : pref_service_(pref_service),
+      tab_tree_model_(pref_service),
       scoped_unowned_user_data_(browser_window->GetUnownedUserDataHost(),
                                 *this) {
   pref_change_registrar_.Init(pref_service_);
@@ -68,6 +69,10 @@ HeliumLayoutType HeliumLayoutStateController::GetBrowserLayout() const {
   }
 
   return static_cast<HeliumLayoutType>(layout_value);
+}
+
+HeliumTabTreeModel& HeliumLayoutStateController::GetTabTreeModel() {
+  return tab_tree_model_;
 }
 
 base::CallbackListSubscription
