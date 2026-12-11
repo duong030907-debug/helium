@@ -6,8 +6,8 @@
 #define CHROME_BROWSER_UI_HELIUM_HELIUM_LAYOUT_STATE_CONTROLLER_H_
 
 #include "base/callback_list.h"
-#include "chrome/browser/ui/helium/helium_tab_tree_model.h"
 #include "base/memory/raw_ptr.h"
+#include "chrome/browser/ui/helium/helium_tab_tree_model.h"
 #include "components/prefs/pref_change_registrar.h"
 #include "ui/base/unowned_user_data/scoped_unowned_user_data.h"
 
