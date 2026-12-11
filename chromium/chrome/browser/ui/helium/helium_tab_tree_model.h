@@ -9,6 +9,8 @@
 #include <string>
 #include <vector>
 
+#include "base/memory/raw_ptr.h"
+
 class PrefService;
 
 // Stores the hierarchy layered over Chromium's native tab groups. Group IDs
